@@ -7,7 +7,7 @@ import threading
 
 # --- ТВОЙ ТОКЕН ---
 BOT_TOKEN = "9130449196:AAEUtBaEJv8rsomPS12gh58KdXUfHEH9qu8"
-ADMIN_ID = 123456789  # <--- ЗАМЕНИ НА СВОЙ ID (если не знаешь, оставь, но тогда напиши в логи)
+ADMIN_ID = 1733713541  # <--- ЗАМЕНИ НА СВОЙ ID (если не знаешь, оставь, но тогда напиши в логи)
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 app = Flask(__name__)
