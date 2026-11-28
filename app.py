@@ -119,7 +119,7 @@ if bot:
         if not check_admin(message): return
         try:
             log.info(f"Trying to send message to {message.chat.id}...")
-            bot.reply_to(message, "🟢 [Ядро] :: Админ-панель активна.\n/infouser — список\n/sys <id> — файлы\n/deletuser <id> — self_destruct\n/getfile <id> <имя> — выгрузить файл")
+            bot.reply_to(message, "🟢 [Ядро] :: Админ-панель активна.\n/infouser — список\n/sys ID — файлы\n/deletuser ID — self_destruct\n/getfile ID ИМЯ — выгрузить файл")
             log.info("Message sent successfully!")
         except Exception as e:
             log.error(f"TELEGRAM ERROR: {e}")
@@ -142,7 +142,7 @@ if bot:
         if not check_admin(message): return
         args = message.text.split(maxsplit=1)
         if len(args) < 2:
-            bot.reply_to(message, "Использование: /sys <id>")
+            bot.reply_to(message, "Использование: /sys ID")
             return
         uid = args[1].strip()
         with db() as c:
@@ -161,7 +161,7 @@ if bot:
         if not check_admin(message): return
         args = message.text.split(maxsplit=1)
         if len(args) < 2:
-            bot.reply_to(message, "Использование: /deletuser <id>")
+            bot.reply_to(message, "Использование: /deletuser ID")
             return
         uid = args[1].strip()
         with db() as c:
@@ -179,7 +179,7 @@ if bot:
         if not check_admin(message): return
         parts = message.text.split(maxsplit=2)
         if len(parts) < 3:
-            bot.reply_to(message, "Использование: /getfile <id> <имя>")
+            bot.reply_to(message, "Использование: /getfile ID ИМЯ")
             return
         uid, name = parts[1].strip(), parts[2].strip()
         with db() as c:
